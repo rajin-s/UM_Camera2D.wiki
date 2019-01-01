@@ -4,7 +4,7 @@ _UModules.CameraExtensionMethods_
 
 ## Methods
 ```C#
-public static void SetWorldHeight(UnityEngine.Camera,System.Single)
+public static void SetWorldHeight(...)
 ```
 > Set a camera's height in world units using the current distance from the XY plane
 
@@ -12,9 +12,10 @@ public static void SetWorldHeight(UnityEngine.Camera,System.Single)
 | ---------- | -- |
 | `this Camera camera` | The target camera |
 | `float height` | Total height of view rectangle on XY plane in world units |
+
 ---
 ```C#
-public static void SetWorldHeight(UnityEngine.Camera,System.Single,System.Single)
+public static void SetWorldHeight(...)
 ```
 > Set a camera's height in world using a given distance from the XY plane
 
@@ -23,3 +24,4 @@ public static void SetWorldHeight(UnityEngine.Camera,System.Single,System.Single
 | `this Camera camera` | The target camera |
 | `float height` | Total height of view rectangle on XY plane in world units |
 | `float distance` | Distance at which the height of the view rectangle is equal to the given height |
+

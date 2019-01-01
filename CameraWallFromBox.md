@@ -28,7 +28,10 @@ protected override Rect CalculateWorldRect()
 > Calculate the world-space rectangle of the wall.
 Takes box collider values, position, and scale into account.
 
+| parameters |    |
+| ---------- | -- |
 | _returns_ | The world-space rectangle of the wall |
+
 ---
 ```C#
 private void OnDrawGizmos()

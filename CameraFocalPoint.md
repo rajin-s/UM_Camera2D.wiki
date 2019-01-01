@@ -16,40 +16,45 @@ protected CameraFocus targetCameraFocus
 
 ---
 ```C#
-protected CameraFocus.TargetItem targetInfo
+public float weight
 ```
-> Target item info used by target camera focus component. Transform defaults to the attached transform if unset.
-Note: the object is copied every time the focal point is activated.
+> Influence weight for average calculations
 
 ---
 ```C#
-public float Weight
+public float maxDistance
 ```
-> Public property to access target info weight
+> Max influence distance for average calculations
 
 ---
 ```C#
-public float MaxDistance
+public float zoom
 ```
-> Public property to access target info max distance
+> Target zoom scale
 
 ---
 ```C#
-public float Zoom
+public float pull
 ```
-> Public property to access target info zoom
+> Target pull value
 
 ---
 ```C#
-public float Pull
+public float speed
 ```
-> Public property to access target info pull
+> Target speed scale
 
 ---
 ```C#
-public float Speed
+public float influenceScale
 ```
-> Public property to access target info speed
+> Weight scale value (for animation, etc.)
+
+---
+```C#
+private static readonly Color gizmoColor
+```
+> Base color to use when drawing editor gizmos
 
 ---
 ```C#
@@ -61,8 +66,7 @@ public bool IsActive
 ```C#
 public override void Initialize()
 ```
-> Initialize targetCameraFocus reference to main camera if null.
-Note: Must happen after CameraExtension calls Initialize (which sets MainCamera values)
+> Initialize targetCameraFocus reference to main camera if null. Note: Must happen after CameraExtension calls Initialize (which sets MainCamera values)
 
 ---
 ```C#
@@ -75,4 +79,10 @@ protected void OnEnable()
 protected void OnDisable()
 ```
 > Remove the focal point from the current set of active points when it is disabled or destroyed
+
+---
+```C#
+protected void OnDrawGizmosSelected()
+```
+> Draw an outline showing the max effect distance
 

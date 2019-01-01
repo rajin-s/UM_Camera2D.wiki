@@ -23,16 +23,17 @@ private CameraExtension Extension
 
 ## Methods
 ```C#
-public void AddWall(UModules.CameraWall)
+public void AddWall(...)
 ```
 > Add a wall to be considered in collision calculations
 
 | parameters |    |
 | ---------- | -- |
 | `T? wall` | The wall to be added |
+
 ---
 ```C#
-public void RemoveWall(UModules.CameraWall)
+public void RemoveWall(...)
 ```
 > Remove a wall from consideration in collision calculations.
 Recommended if the wall is disabled or in a different part of the level, etc.
@@ -40,9 +41,10 @@ Recommended if the wall is disabled or in a different part of the level, etc.
 | parameters |    |
 | ---------- | -- |
 | `T? wall` | The wall to be removed |
+
 ---
 ```C#
-T? GetOffset(UnityEngine.Vector2)
+T? GetOffset(...)
 ```
 > Get the required offset from a position to ensure the camera view area is not overlapping any active walls
 
@@ -50,3 +52,4 @@ T? GetOffset(UnityEngine.Vector2)
 | ---------- | -- |
 | `T? targetPoint` | The center of the camera view area |
 | _returns_ | The offset from targetPoint at which point no overlaps are occuring |
+

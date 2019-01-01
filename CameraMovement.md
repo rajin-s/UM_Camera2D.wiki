@@ -1,7 +1,7 @@
 # [`UModules::Camera2D`](Home) CameraMovement
 _UModules.CameraMovement_
 > Camera movement driver script that uses CameraFocus and CameraArea to control motion.
-Uses CameraExtension, CameraArea, and CameraFocus components attached to the same object
+Uses CameraExtension, CameraShake, CameraArea, and CameraFocus components attached to the same object
 
 ## Fields
 ```C#
@@ -26,9 +26,28 @@ Always initialized to the component attached to the same object.
 
 ---
 ```C#
-protected float baseSpeed
+protected CameraShake shake
 ```
-> Base asymptotic speed for camera motion
+> The CameraShake component to use (can be null).
+Always initialized to the component attached to the same object.
+
+---
+```C#
+protected float panSpeed
+```
+> Base asymptotic speed for camera panning
+
+---
+```C#
+protected float zoomSpeed
+```
+> Base asymptotic speed for camera zooming
+
+---
+```C#
+protected Vector2 targetMovePosition
+```
+> Target position to move to, not counting camera shake to keep motion predictable
 
 ## Methods
 ```C#

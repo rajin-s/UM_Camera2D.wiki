@@ -5,15 +5,15 @@ Used by the CameraMotion component to provide following behavior
 
 ## Fields
 ```C#
-protected TargetItem baseTarget
+protected List<CameraFocalPoint> activeFocalPoints
 ```
-> Target item that is always included in average calculation
+> All currently active focal points
 
 ---
 ```C#
-protected List<TargetItem> activeTargets
+T? baseFocalPoint
 ```
-> List of active targets to include in average calculation
+> Base focal point to use as distance reference
 
 ---
 ```C#
@@ -22,55 +22,40 @@ protected DistanceCalculationMode calculationMode
 > Should distance calculation be done relative to the base target or to the camera?
 Note: Camera-relative distance calculation can cause motion to get stuck on one focal point.
 
+---
+```C#
+T? BaseFocalPoint
+```
+> Public read-only reference to base focal point
+
 ## Methods
 ```C#
-public TargetItem SetBaseTarget(UnityEngine.Transform,System.Single,System.Single,System.Single,System.Single)
+public void AddFocalPoint(...)
 ```
-> Set the values of the base target item
+> Add a new focal point to be included in average calculation
 
 | parameters |    |
 | ---------- | -- |
-| `T? target` | Transform to always track |
-| `T? weight` | Base weight |
-| `T? speed` | Base movement speed |
-| _returns_ | The base target item |
+| `CameraFocalPoint target` | CameraFocalPoint to track |
+
 ---
 ```C#
-public TargetItem SetBaseTarget(UnityEngine.Transform)
+public bool RemoveFocalPoint(...)
 ```
-> Set the base target item transform
+> Remove a focal point from average calculation
 
 | parameters |    |
 | ---------- | -- |
-| `T? target` | Transform to always track |
-| _returns_ | The base target item |
----
-```C#
-public TargetItem AddTarget(UnityEngine.Transform,System.Single,System.Single,System.Single,System.Single,System.Single)
-```
-> Add a new target item to be included in average calculation
-
-| parameters |    |
-| ---------- | -- |
-| `T? target` | Transform to track |
-| `T? weight` | Weight of new target |
-| `T? speed` | Speed to move toward new object |
-| `T? maxDistance` | Max influence distance |
-| _returns_ | The newly created target item |
----
-```C#
-public bool RemoveTarget(UnityEngine.Transform)
-```
-> Remove all targets with a given transform
-
-| parameters |    |
-| ---------- | -- |
-| `T? target` | The transform to compare against |
+| `CameraFocalPoint target` | CameraFocalPoint to remove |
 | _returns_ | True if any targets were removed, false otherwise |
+
 ---
 ```C#
 public virtual MovementTarget GetMovementTarget()
 ```
 > Get the final target information based on some calculation (in child classes)
 
+| parameters |    |
+| ---------- | -- |
 | _returns_ | A MovementTarget structure containing the target point and speed to move there |
+

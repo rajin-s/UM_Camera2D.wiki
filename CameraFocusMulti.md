@@ -15,4 +15,7 @@ public override MovementTarget GetMovementTarget()
 ```
 > Get the final movement target based on average of all target items
 
+| parameters |    |
+| ---------- | -- |
 | _returns_ | A MovementTarget structure containing the target point and speed to move there |
+

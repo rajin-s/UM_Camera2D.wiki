@@ -45,7 +45,10 @@ protected virtual Rect CalculateWorldRect()
 > Calculate the world-space rectangle of the wall.
 Takes position and scale into account.
 
+| parameters |    |
+| ---------- | -- |
 | _returns_ | The world-space rectangle of the wall |
+
 ---
 ```C#
 public override void Initialize()
@@ -67,13 +70,14 @@ protected void OnDisable()
 
 ---
 ```C#
-protected void DrawWallGizmo(UnityEngine.Color)
+protected void DrawWallGizmo(...)
 ```
 > Draw an editor gizmo for a wall with a given base color
 
 | parameters |    |
 | ---------- | -- |
 | `T? color` | Base color to draw wall |
+
 ---
 ```C#
 private void OnDrawGizmos()

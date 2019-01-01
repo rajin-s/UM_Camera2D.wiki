@@ -33,12 +33,19 @@ public static CameraArea Area
 ```
 > CameraArea component of main camera
 
+---
+```C#
+public static CameraArea Shake
+```
+> CameraShake component of main camera
+
 ## Methods
 ```C#
-public static void Set(UModules.CameraExtension)
+public static void Set(...)
 ```
 > Set the main camera based on a given camera extension script
 
 | parameters |    |
 | ---------- | -- |
 | `CameraExtension cameraExtension` | The camera extension script attached to the new main camera |
+
