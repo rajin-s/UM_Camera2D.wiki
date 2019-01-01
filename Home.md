@@ -10,6 +10,7 @@
 * [`CameraArea`](CameraArea)
 * [`CameraWall`](CameraWall)
 * [`CameraWallFromBox`](CameraWallFromBox)
+* [`CameraShake`](CameraShake)
 
 **Extension Methods**
 * [`CameraExtensionMethods`](CameraExtensionMethods)
